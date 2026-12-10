@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #333333;
+  --color-ink: #232323;
+  --color-taupe: #a27c5b;
+  --color-champagne: #d6c5af;
+  --color-brand: #f07d24;
+  --color-brand-dark: #d96714;
+  --color-ivory: #faf6ef;
+  --color-cream: #f3ecdf;
+  --color-linen: #efe6d6;
+
+  --font-cinzel: "Cinzel", "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans Arabic", "Montserrat", system-ui, sans-serif;
+  --font-arabic: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  --font-latin: "Montserrat", "IBM Plex Sans Arabic", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* single source of truth: live height of the sticky header (set in App) */
+  scroll-padding-top: calc(var(--header-h, 110px) + 8px);
+  /* no layout jump when the search overlay locks page scroll */
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@supports (overflow: clip) {
+  body {
+    overflow-x: clip;
+  }
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-champagne);
+  border-radius: 8px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-taupe);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* outlined editorial numerals */
+.text-stroke-champagne {
+  -webkit-text-stroke: 1.5px var(--color-champagne);
+  color: transparent;
+}
+.text-stroke-faint {
+  -webkit-text-stroke: 1px rgba(214, 197, 175, 0.35);
+  color: transparent;
+}
+
+/* subtle film grain for hero / dark sections */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* marquee */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-x 36s linear infinite;
+}
+
+/* gentle ambient float for badges */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+/* dotted leader line used in price rows */
+.leader-dots {
+  background-image: radial-gradient(circle, var(--color-champagne) 1.1px, transparent 1.2px);
+  background-size: 9px 2px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* in the base layer so utilities (outline-none, rounded-full…) can override it */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-soft {
+    animation: none;
+  }
+}
