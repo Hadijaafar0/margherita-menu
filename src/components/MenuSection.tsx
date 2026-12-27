@@ -152,6 +152,20 @@ export default function MenuSection({
           </Reveal>
         )}
       </div>
+      import HalfHalfPizza from "./components/HalfHalfPizza";
+      {isPizza && (
+          <HalfHalfPizza
+            pizzas={category.products.map((p) => ({
+              id: p.id,
+              nameAr: p.nameAr,
+              prices: {
+                small: p.prices?.small ?? 0,
+                medium: p.prices?.medium ?? 0,
+                large: p.prices?.large ?? 0,
+              },
+            }))}
+          />
+        )}
     </section>
   );
 }
