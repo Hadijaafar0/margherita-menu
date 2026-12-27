@@ -3,6 +3,7 @@ import { PIZZA_SIZES, formatPrice, type Category } from "../data/menu";
 import { ProductCard, PizzaCard } from "./ProductCard";
 import { Reveal } from "./Reveal";
 import ProductImage from "./ProductImage";
+import HalfHalfPizza from "./HalfHalfPizza";
 import { cn } from "../utils/cn";
 
 function SectionHeader({ category }: { category: Category }) {
@@ -151,9 +152,8 @@ export default function MenuSection({
             </div>
           </Reveal>
         )}
-      </div>
-      import HalfHalfPizza from "./components/HalfHalfPizza";
-      {isPizza && (
+
+        {isPizza && (
           <HalfHalfPizza
             pizzas={category.products.map((p) => ({
               id: p.id,
@@ -166,6 +166,7 @@ export default function MenuSection({
             }))}
           />
         )}
+      </div>
     </section>
   );
 }
