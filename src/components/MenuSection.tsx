@@ -153,7 +153,7 @@ export default function MenuSection({
           </Reveal>
         )}
 
-        {isPizza && (
+        {category.id === "pizza" && (
           <HalfHalfPizza
             pizzas={category.products.map((p) => ({
               id: p.id,
